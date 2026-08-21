@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.clock-widget {
+
+    width: 150px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 6px 10px;
+
+    background: rgba(5, 18, 32, 0.90);
+
+    border: 1px solid rgba(90, 130, 160, 0.30);
+    border-radius: 7px;
+
+    color: white;
+}
+
+.clock-icon {
+    font-size: 21px;
+    margin-right: 8px;
+}
+
+.clock-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.time {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.date {
+    font-size: 9px;
+    color: #b9c5d0;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="clock-widget">
+
+    <div class="clock-icon">
+        🕘
+    </div>
+
+    <div class="clock-info">
+
+        <div class="time" id="time">
+            --:--:--
+        </div>
+
+        <div class="date" id="date">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function updateClock() {
+
+    const now = new Date();
+
+    /* Calgary time */
+
+    const time = new Intl.DateTimeFormat(
+        "en-CA",
+        {
+            timeZone: "America/Edmonton",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        }
+    ).format(now);
+
+
+    /* Calgary date */
+
+    const date = new Intl.DateTimeFormat(
+        "en-CA",
+        {
+            timeZone: "America/Edmonton",
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        }
+    ).format(now);
+
+
+    document.getElementById("time").innerText =
+        time;
+
+    document.getElementById("date").innerText =
+        date.toUpperCase();
+}
+
+
+/* Update immediately */
+
+updateClock();
+
+
+/* Update every second */
+
+setInterval(
+    updateClock,
+    1000
+);
+
+</script>
+
+</body>
+</html>
