@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.weather-widget {
+    width: 115px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 5px 8px;
+
+    background: rgba(5, 18, 32, 0.90);
+
+    border: 1px solid rgba(90, 130, 160, 0.30);
+    border-radius: 7px;
+
+    color: white;
+}
+
+.weather-icon {
+    width: 25px;
+    font-size: 20px;
+    margin-right: 6px;
+    text-align: center;
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.temperature {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 16px;
+}
+
+.condition {
+    font-size: 8px;
+    color: #b9c5d0;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="weather-widget">
+
+    <div class="weather-icon" id="weatherIcon">
+        ☁️
+    </div>
+
+    <div class="weather-info">
+
+        <div class="temperature" id="temperature">
+            --°C
+        </div>
+
+        <div class="condition" id="condition">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const weatherDescriptions = {
+    0: ["Clear", "☀️"],
+    1: ["Mostly Clear", "🌤️"],
+    2: ["Partly Cloudy", "⛅"],
+    3: ["Mostly Cloudy", "☁️"],
+    45: ["Fog", "🌫️"],
+    48: ["Fog", "🌫️"],
+    51: ["Light Drizzle", "🌦️"],
+    53: ["Drizzle", "🌦️"],
+    55: ["Heavy Drizzle", "🌧️"],
+    61: ["Light Rain", "🌦️"],
+    63: ["Rain", "🌧️"],
+    65: ["Heavy Rain", "🌧️"],
+    71: ["Light Snow", "🌨️"],
+    73: ["Snow", "❄️"],
+    75: ["Heavy Snow", "❄️"],
+    80: ["Rain Showers", "🌦️"],
+    81: ["Rain Showers", "🌧️"],
+    82: ["Heavy Showers", "🌧️"],
+    95: ["Thunderstorm", "⛈️"],
+    96: ["Thunderstorm", "⛈️"],
+    99: ["Thunderstorm", "⛈️"]
+};
+
+async function getWeather() {
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=51.0447" +
+        "&longitude=-114.0719" +
+        "&current=temperature_2m,weather_code" +
+        "&timezone=America%2FEdmonton";
+
+    try {
+
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        const temperature =
+            Math.round(data.current.temperature_2m);
+
+        const weatherCode =
+            data.current.weather_code;
+
+        const weather =
+            weatherDescriptions[weatherCode] ||
+            ["Weather", "🌤️"];
+
+        document.getElementById("temperature").innerText =
+            temperature + "°C";
+
+        document.getElementById("condition").innerText =
+            weather[0];
+
+        document.getElementById("weatherIcon").innerText =
+            weather[1];
+
+    } catch(error) {
+
+        document.getElementById("condition").innerText =
+            "Unavailable";
+
+        console.error(error);
+    }
+}
+
+getWeather();
+
+/* Update every 10 minutes */
+setInterval(getWeather, 600000);
+
+</script>
+
+</body>
+</html>
